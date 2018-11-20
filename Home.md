@@ -14,7 +14,7 @@ The persistent copies of the service-graph will be purged after a suitable amoun
 for snapshot-store code to purge data from S3. The code for the local file system does purge expired data.
 
 ##snapshotter
-This will be a simple Java or Scala "main" application that makes, under configuration control for endpoint and  frequency, calls to the service-graph service. The main application then persists the value it receives to (also under configuration control) the snapshot store.
+This will be a simple Scala "main" application that makes, under main() argument specified control (e.g. an array of Strings) for storage location and parameters, calls to the service-graph service. The main application then persists the value it receives to (also under main() argument specified control) the snapshot store.
 
 ##Retrieval
 The service-graph service will be updated to honor a timestamp; if one is specified, it will query the snapshot store instead of (as it does today) creating a current copy of the service graph.
